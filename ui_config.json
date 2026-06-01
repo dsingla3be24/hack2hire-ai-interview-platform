@@ -1,0 +1,15 @@
+{
+  "theme": {
+    "primaryColor": "#00f0ff",
+    "secondaryColor": "#bc34fa",
+    "accentColor": "#ff007f",
+    "background": "#020204",
+    "cardBackground": "rgba(12, 11, 26, 0.65)",
+    "fontFamily": "'Share Tech Mono', monospace",
+    "headingFont": "'Outfit', sans-serif"
+  },
+  "layout": {
+    "cardBorderRadius": "16px",
+    "glassBorder": "1px solid rgba(0, 240, 255, 0.15)"
+  }
+}
