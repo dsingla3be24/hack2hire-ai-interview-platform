@@ -417,7 +417,7 @@ def generate_pdf_report(report: InterviewReport) -> bytes:
                     color: #718096;
                 }
                 @bottom-left {
-                    content: "Aether AI Mock Interview Engine";
+                    content: "Hack2Hire AI Mock Interview Engine";
                     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
                     font-size: 8pt;
                     color: #718096;

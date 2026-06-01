@@ -1,6 +1,6 @@
-# Aether: Hack2Hire AI-Powered Mock Interview Platform
+# Hack2Hire AI-Powered Mock Interview Platform
 
-Aether is an AI-powered mock interview platform built for the Hack2Hire Interview Hackathon. It simulates a real interview loop: resume and JD analysis, role-aligned question generation, timed answers, adaptive difficulty, early termination rules, objective scoring, and final hiring-readiness reporting.
+Hack2Hire AI-Powered Mock Interview Platform is built for the Hack2Hire Interview Hackathon. It simulates a real interview loop: resume and JD analysis, role-aligned question generation, timed answers, adaptive difficulty, early termination rules, objective scoring, and final hiring-readiness reporting.
 
 The Streamlit experience includes a 3D interview cockpit hero built with Three.js, with a canvas fallback when WebGL/CDN loading is unavailable.
 
@@ -25,7 +25,7 @@ The Streamlit experience includes a 3D interview cockpit hero built with Three.j
 
 ## System Architecture
 
-Aether separates the interview flow, scoring engine, and visualization layers into modular components:
+The platform separates the interview flow, scoring engine, and visualization layers into modular components:
 
 ```mermaid
 graph TD
@@ -35,26 +35,16 @@ graph TD
     B -->|Adapt Difficulty| D[Question Engine]
     B -->|Check Rules| E[Early Termination Handler]
     B -->|Generate| F[Report Generator]
-    F -->|Jinja2 + WeasyPrint| G[Premium PDF Report]
-    F -->|JSON / MD| H[Structured Formats]
+    F -->|WeasyPrint or PyMuPDF fallback| G[Premium PDF Report]
 ```
 
 - **`app/models.py`**: Centralized Pydantic schemas validating input logs, questions, scoring results, and reports.
 - **`app/scorer.py`**: Multi-dimensional evaluator analyzing response accuracy (keyword matching), clarity (filler ratio, structure), depth (concept depth by difficulty), relevance (question topic match), and time management.
 - **`app/question_engine.py`**: Dynamic question bank that retrieves relevant questions based on resume-job description overlap and adapts difficulty.
 - **`app/engine.py`**: The state machine maintaining interview session progress, turn counters, cumulative scores, and early termination.
-- **`app/report.py`**: Renders comprehensive analytics, highlights candidate strengths and weaknesses, generates development feedback, and compiles premium PDF documents using Jinja2 and WeasyPrint.
+- **`app/report.py`**: Renders comprehensive analytics, highlights candidate strengths and weaknesses, generates development feedback, and compiles premium PDF documents using WeasyPrint with a PyMuPDF fallback.
 - **`app/main.py`**: High-performance FastAPI server exposing the `/process` API endpoint for batch log ingestion and simulation.
 - **`streamlit_app.py`**: 3D Streamlit interview cockpit with resume/JD intake, auto-detected profile details, role and interest controls, live timed interview, and final analytics.
-
----
-
-## Screen Recording (Mandatory for Hackathon)
-
-Below is the placeholder for the screen-recording demonstrating the live, working mock interview platform (including candidate details onboarding, resume/JD analysis, AI Match Score dashboard, circular countdown timer simulation, anti-cheat termination, and final evaluation reports):
-
-<!-- Replace the link below with your actual screen recording upload URL (e.g. Loom, YouTube, or GitHub asset embed) -->
-[Click here to watch the Live Walkthrough Video](YOUR_VIDEO_URL_HERE)
 
 ---
 
